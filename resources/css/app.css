@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* Preline UI */
+@import "../../node_modules/preline/variants.css";
+@source "../../node_modules/preline/dist/*.js";
+
+/* Plugins */
+/* @plugin "@tailwindcss/forms"; */
+
+/* Preline Themes */
+@import "../../node_modules/preline/css/themes/theme.css";
+
+/* Adds pointer cursor to buttons */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Defaults hover styles on all devices */
+@custom-variant hover (&:hover);
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --sidebar-background: hsl(var(--sidebar-background));
+    --sidebar-foreground: hsl(var(--sidebar-foreground));
+    --sidebar-accent: hsl(var(--sidebar-accent));
+    --sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+    --sidebar-border: hsl(var(--sidebar-border));
+    --sidebar-ring: hsl(var(--sidebar-ring));
+
+     --z-index-1: 1;
+  --z-index-9: 9;
+  --z-index-99: 99;
+  --z-index-999: 999;
+  --z-index-9999: 9999;
+  --z-index-99999: 99999;
+  --z-index-999999: 999999;
+  --z-index-9999999: 9999999;
+  --z-index-99999999: 99999999;
+  --z-index-999999999: 999999999;
+}
+
+/* Required by all components */
+@import '../../vendor/filament/support/resources/css/index.css';
+
+/* Required by actions and tables */
+@import '../../vendor/filament/actions/resources/css/index.css';
+
+/* Required by actions, forms and tables */
+@import '../../vendor/filament/forms/resources/css/index.css';
+
+/* Required by actions and infolists */
+@import '../../vendor/filament/infolists/resources/css/index.css';
+
+/* Required by notifications */
+@import '../../vendor/filament/notifications/resources/css/index.css';
+
+/* Required by actions, infolists, forms, schemas and tables */
+@import '../../vendor/filament/schemas/resources/css/index.css';
+
+/* Required by tables */
+@import '../../vendor/filament/tables/resources/css/index.css';
+
+/* Required by widgets */
+@import '../../vendor/filament/widgets/resources/css/index.css';
+
+@variant dark (&:where(.dark, .dark *));
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer components {
+    .bg-sidebar {
+        background-color: hsl(var(--sidebar-background));
+    }
+
+    .bg-sidebar-accent {
+        background-color: hsl(var(--sidebar-accent));
+    }
+
+    .text-sidebar-accent-foreground {
+        color: hsl(var(--sidebar-accent-foreground));
+    }
+
+    .hover\:bg-sidebar-accent:hover {
+        background-color: hsl(var(--sidebar-accent));
+    }
+
+    .hover\:text-sidebar-accent-foreground:hover {
+        color: hsl(var(--sidebar-accent-foreground));
+    }
+}
+
+@layer base {
+    :root {
+        --sidebar-background: 210 20% 98%;
+        --sidebar-foreground: 215 25% 27%;
+        --sidebar-accent: 217 33% 17%;
+        --sidebar-accent-foreground: 210 40% 98%;
+        --sidebar-border: 214 32% 91%;
+        --sidebar-ring: 221 83% 53%;
+    }
+
+    .dark {
+        --sidebar-background: 217 33% 17%;
+        --sidebar-foreground: 210 40% 98%;
+        --sidebar-accent: 210 40% 96%;
+        --sidebar-accent-foreground: 217 33% 17%;
+        --sidebar-border: 215 25% 27%;
+        --sidebar-ring: 221 83% 65%;
+    }
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(156, 163, 175, 0.5);
+    border-radius: 3px;
+}
+
+/* Sidebar width transitions */
+.sidebar-transition {
+    transition:
+        width 0.3s ease,
+        transform 0.3s ease,
+        margin-left 0.3s ease,
+        display 0.3s ease;
+}
+
+.content-transition {
+    transition:
+        margin-left 0.3s ease,
+        width 0.3s ease;
+}
+
+/* Custom file input */
+.custom-file-input::-webkit-file-upload-button {
+    visibility: hidden;
+}
+
+.custom-file-input::before {
+    content: "Select files";
+    display: inline-block;
+    background: #f9fafb;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    outline: none;
+    white-space: nowrap;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.dark .custom-file-input::before {
+    background: #374151;
+    border-color: #4b5563;
+    color: #e5e7eb;
+}
+
+.custom-file-input:hover::before {
+    border-color: #9ca3af;
+}
+
+.custom-file-input:active::before {
+    background: #e5e7eb;
+}
+
+.dark .custom-file-input:active::before {
+    background: #4b5563;
+}
+
+ .apexcharts-tooltip.apexcharts-theme-light
+    {
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    .apexcharts-xaxistooltip
+    {
+      background: var(--color-primary-600) !important;
+      border-color: var(--color-primary-600) !important;
+    }
+
+    .apexcharts-xaxistooltip:after,
+    .apexcharts-xaxistooltip:before
+    {
+      border-bottom-color: var(--color-primary-600) !important;
+    }
+
+    @keyframes typing
+    {
+      0%
+      {
+        opacity: 1;
+        scale: 1;
+      }
+
+      50%
+      {
+        opacity: 0.75;
+        scale: 0.75;
+      }
+
+      100%
+      {
+        opacity: 1;
+        scale: 1;
+      }
+    }
+
+/* Force higher z-index for Filament modals */
+.fi-modal-window-ctn {
+    z-index: 9999998 !important;
+}
+
+.fi-modal-close-overlay {
+    z-index: 9999997 !important;
+}
+
+.fi-slide-over {
+    z-index: 9999999 !important;
+}
+
+.fi-bg-color {
+    background-color: aqua !important;
+}
+
+.fi-no {
+    z-index: 99999999 !important;
+}
+
+.fi-no-notification {
+    z-index: 999999999 !important;
+}
+

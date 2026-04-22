@@ -1,0 +1,1 @@
+{{-- This file is no longer used - links moved to layouts/app.blade.php --}}
