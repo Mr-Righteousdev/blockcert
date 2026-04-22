@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('country');
             $table->string('logo_path')->nullable();
-            $table->enum('status', ['pending', 'approved', 'suspended'])->default('pending');
+            $table->enum('status', ['pending', 'pending_verification', 'approved', 'rejected', 'suspended'])->default('pending');
             $table->timestamp('approved_at')->nullable();
             $table->timestamps();
         });

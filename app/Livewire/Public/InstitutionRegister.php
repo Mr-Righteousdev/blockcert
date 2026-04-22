@@ -116,7 +116,7 @@ class InstitutionRegister extends Component
 
         } catch (\Exception $e) {
             DB::rollBack();
-            $this->addError('general', 'An error occurred. Please try again.');
+            $this->addError('general', 'An error occurred. Please try again.' . $e);
             $this->isSubmitting = false;
         }
     }
